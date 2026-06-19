@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Randy ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffe6f0,#fff5f7);
+  color:#333;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+h1{
+  margin-top:40px;
+  font-size:2.5em;
+}
+
+.subtitle{
+  font-size:1.2em;
+  margin-bottom:30px;
+}
+
+.section{
+  background:white;
+  margin:20px auto;
+  padding:20px;
+  width:90%;
+  max-width:600px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+button{
+  padding:10px 15px;
+  margin:5px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  background:#ff7aa2;
+  color:white;
+}
+
+button:hover{
+  background:#ff4d88;
+}
+
+.heart{
+  position:fixed;
+  color:pink;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh); opacity:1;}
+  100%{transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Welcome home, Randy ❤️</h1>
+<p class="subtitle">Made with love by me 💌</p>
+
+<div class="section">
+<h2>💌 Open When...</h2>
+<button onclick="msg('It’s okay to feel sad. I’m always here for you ❤️')">Sad</button>
+<button onclick="msg('relax babe, i can help 😉')">Stressed</button>
+<button onclick="msg('I miss you too. Always.')">Miss me</button>
+<button onclick="msg('imagine me there hun.')">Can’t sleep</button>
+<button onclick="msg('I love seeing you happy.💖')">Happy</button>
+<p id="output"></p>
+</div>
+
+<div class="section">
+<h2>🤗 Virtual Hug</h2>
+<button onclick="msg('HUG SENT 🤗💖')">Press me</button>
+</div>
+
+<script>
+const reasons = [
+"You make me feel safe",
+"You are my favorite person",
+"You make me smile without trying",
+"I feel better when I talk to you",
+"You are my home",
+"You are special to me",
+"I miss you every day",
+"You are worth everything"
+];
+
+function msg(text){
+document.getElementById("output").innerText = text;
+}
+
+function love(){
+let r = reasons[Math.floor(Math.random()*reasons.length)];
+document.getElementById("love").innerText = r;
+}
+
+// countdown (example date - change it!)
+let targetDate = new Date();
+targetDate.setDate(targetDate.getDate() + 30);
+
+function updateCountdown(){
+let now = new Date();
+let diff = targetDate - now;
+
+let days = Math.floor(diff / (1000*60*60*24));
+document.getElementById("countdown").innerText = days + " days left";
+}
+setInterval(updateCountdown,1000);
+
+// floating hearts
+function createHeart(){
+let heart = document.createElement("div");
+heart.innerHTML = "❤️";
+heart.className = "heart";
+heart.style.left = Math.random()*100 + "vw";
+heart.style.fontSize = Math.random()*20 + 10 + "px";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
